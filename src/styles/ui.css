@@ -1,0 +1,118 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* UI primitives built on design-system tokens.
+   Focus, disabled and error are not in the Figma file; treatments stay inside
+   the existing semantic palette (border-active, text-accent, inactive opacity). */
+
+.ui-input { position: relative; display: block; }
+.ui-input__control {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--size-input-height);
+  padding: 0 23px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-none);
+  background: transparent;
+  font: var(--font-weight-regular) 12px/40px var(--font-family-text);
+  color: var(--color-text-primary);
+}
+.ui-input__control::placeholder { color: var(--color-text-muted); opacity: 1; }
+.ui-input__control:focus { outline: none; border-color: var(--color-border-active); }
+.ui-input__control:disabled {
+  opacity: var(--opacity-inactive-control);
+  cursor: not-allowed;
+}
+.ui-input.is-invalid .ui-input__control { border-color: var(--color-border-active); }
+.ui-input__control--password { padding-right: 72px; }
+.ui-input__toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: var(--font-weight-medium) 10px/normal var(--font-family-deck);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.ui-input__toggle:disabled { cursor: not-allowed; opacity: var(--opacity-inactive-control); }
+.ui-input__error,
+.ui-alert {
+  margin-top: 4px;
+  font: var(--font-weight-regular) 10px/normal var(--font-family-text);
+  color: var(--color-text-accent);
+}
+.ui-alert {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 16px;
+  border: var(--border-width-default) solid var(--color-border-default);
+  margin: 0 0 var(--space-12);
+}
+.ui-alert--success { color: var(--color-text-primary); }
+
+.ui-btn:disabled,
+.btn:disabled {
+  opacity: var(--opacity-inactive-control);
+  cursor: not-allowed;
+}
+.ui-btn:focus-visible,
+.btn:focus-visible,
+.ui-input__toggle:focus-visible,
+.ui-check:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-active);
+  outline-offset: 2px;
+}
+
+.ui-check {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-8);
+  cursor: pointer;
+}
+.ui-check__box {
+  appearance: none;
+  flex: none;
+  width: var(--size-checkbox-width);
+  height: var(--size-checkbox-height);
+  margin: 2px 0 0;
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  background: transparent;
+  cursor: pointer;
+}
+.ui-check__box:checked {
+  background: var(--color-surface-inverse);
+  border-color: var(--color-surface-inverse);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='1.5' d='M2 6l3 3 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 12px;
+}
+.ui-check__box:disabled { cursor: not-allowed; opacity: var(--opacity-inactive-control); }
+.ui-check__label {
+  font: var(--font-weight-thin) 11px/1.4 var(--font-family-deck);
+  color: var(--color-text-primary);
+}
+.ui-check.is-invalid .ui-check__box { border-color: var(--color-border-active); }
+.ui-check__error {
+  margin-top: 4px;
+  font: var(--font-weight-regular) 10px/normal var(--font-family-text);
+  color: var(--color-text-accent);
+}

@@ -1,0 +1,238 @@
+{
+  "$description": "Design tokens extracted from Figma file 'Cloth Store | Fashion Store | E commerce UI Kit (Community)' (fileKey KHC1pTRzTqIxYMhumGAZwb). Every value was read from the file's layers; the file defines no Figma variables or styles. Format follows the W3C Design Tokens (DTCG) draft: $value / $type, with {path.to.token} references.",
+
+  "color": {
+    "primitive": {
+      "white":   { "$value": "#ffffff", "$type": "color", "$description": "Page fill of every frame" },
+      "black":   { "$value": "#000000", "$type": "color" },
+      "neutral": {
+        "50":  { "$value": "#f5f5f5", "$type": "color", "$description": "Footer background" },
+        "100": { "$value": "#d9d9d9", "$type": "color", "$description": "Control fill, input and card border" },
+        "150": { "$value": "#d7d7d7", "$type": "color", "$description": "Image-card border on Home" },
+        "300": { "$value": "#a3a3a3", "$type": "color", "$description": "Control border" },
+        "400": { "$value": "#8a8a8a", "$type": "color" },
+        "600": { "$value": "#5e5e5e", "$type": "color" },
+        "900": { "$value": "#1e1e1e", "$type": "color" }
+      },
+      "blue": {
+        "900": { "$value": "#000e8a", "$type": "color", "$description": "Only accent color in the file" }
+      },
+      "alpha": {
+        "black-66": { "$value": "rgba(0, 0, 0, 0.66)", "$type": "color" },
+        "black-55": { "$value": "rgba(0, 0, 0, 0.55)", "$type": "color" },
+        "black-44": { "$value": "rgba(0, 0, 0, 0.44)", "$type": "color" },
+        "white-88": { "$value": "rgba(255, 255, 255, 0.88)", "$type": "color" }
+      },
+      "footer-template": {
+        "ghost": { "$value": "#ececec", "$type": "color", "$description": "Footer 'VR' display text" },
+        "muted": { "$value": "#dfdfdf", "$type": "color", "$description": "Footer 'Terms' text" }
+      }
+    },
+
+    "semantic": {
+      "text": {
+        "primary":   { "$value": "{color.primitive.black}", "$type": "color" },
+        "secondary": { "$value": "{color.primitive.alpha.black-66}", "$type": "color", "$description": "Product category, search placeholder, color count" },
+        "tertiary":  { "$value": "{color.primitive.alpha.black-55}", "$type": "color", "$description": "MRP note, 'Calculated at next step', '(Tax incl.)'" },
+        "mobile-caption": { "$value": "{color.primitive.alpha.black-44}", "$type": "color", "$description": "Product category on mobile Home" },
+        "muted":     { "$value": "{color.primitive.neutral.600}", "$type": "color", "$description": "Form labels, inactive chips, See All / See More" },
+        "inactive":  { "$value": "{color.primitive.neutral.400}", "$type": "color", "$description": "Inactive checkout steps, Men/Women/Kid, favourites" },
+        "inverse":   { "$value": "{color.primitive.white}", "$type": "color" },
+        "accent":    { "$value": "{color.primitive.blue.900}", "$type": "color", "$description": "Counts and quantities: (50), (450), (2), (1)" }
+      },
+      "surface": {
+        "page":     { "$value": "{color.primitive.white}", "$type": "color", "$description": "Always paired with the grain overlay (effect.grain)" },
+        "control":  { "$value": "{color.primitive.neutral.100}", "$type": "color", "$description": "Search field, buttons" },
+        "inverse":  { "$value": "{color.primitive.black}", "$type": "color", "$description": "Cart pill" },
+        "badge":    { "$value": "{color.primitive.alpha.white-88}", "$type": "color", "$description": "Order-count badge" },
+        "footer":   { "$value": "{color.primitive.neutral.50}", "$type": "color" }
+      },
+      "border": {
+        "default": { "$value": "{color.primitive.neutral.100}", "$type": "color", "$description": "Inputs, product cards, summary panels" },
+        "media":   { "$value": "{color.primitive.neutral.150}", "$type": "color", "$description": "Image cards on Home and mobile Home" },
+        "control": { "$value": "{color.primitive.neutral.300}", "$type": "color", "$description": "Size chips, filter chips, arrow buttons, swatch dots" },
+        "strong":  { "$value": "{color.primitive.neutral.400}", "$type": "color", "$description": "Checkboxes, quantity stepper" },
+        "active":  { "$value": "{color.primitive.neutral.600}", "$type": "color", "$description": "Active filter chip" }
+      }
+    },
+
+    "product": {
+      "$description": "Product colour data shown in swatches. Content, not UI chrome.",
+      "swatch-detail": {
+        "silver":     { "$value": "#d9d9d9", "$type": "color" },
+        "gray":       { "$value": "#a9a9a9", "$type": "color" },
+        "ink":        { "$value": "#1e1e1e", "$type": "color" },
+        "mint":       { "$value": "#a6d6ca", "$type": "color" },
+        "white":      { "$value": "#ffffff", "$type": "color" },
+        "periwinkle": { "$value": "#b9c1e8", "$type": "color" }
+      },
+      "swatch-dot": {
+        "ecru":      { "$value": "#ebe7db", "$type": "color" },
+        "charcoal":  { "$value": "#1d2122", "$type": "color" },
+        "sage-ecru": { "$value": "#dbdcce", "$type": "color" },
+        "cream":     { "$value": "#eae8d9", "$type": "color" }
+      },
+      "swatch-bag-selected": { "$value": "#1b1b1d", "$type": "color" }
+    }
+  },
+
+  "font": {
+    "family": {
+      "deck":     { "$value": "Beatrice Deck Trial", "$type": "fontFamily", "$description": "Primary: headings, nav, product text, buttons" },
+      "text":     { "$value": "Beatrice Trial", "$type": "fontFamily", "$description": "Secondary: chips, form labels, links, long body text" },
+      "headline": { "$value": "Beatrice Headline Trial", "$type": "fontFamily", "$description": "'(All)' tab and the Typography specimen" },
+      "footer":   { "$value": "Inter", "$type": "fontFamily", "$description": "Footer template block only" }
+    },
+    "weight": {
+      "thin":      { "$value": 100, "$type": "fontWeight" },
+      "light":     { "$value": 300, "$type": "fontWeight" },
+      "regular":   { "$value": 400, "$type": "fontWeight" },
+      "medium":    { "$value": 500, "$type": "fontWeight" },
+      "bold":      { "$value": 700, "$type": "fontWeight" },
+      "extrabold": { "$value": 800, "$type": "fontWeight" },
+      "black":     { "$value": 900, "$type": "fontWeight", "$description": "Footer (Inter) only" }
+    }
+  },
+
+  "typography": {
+    "display":        { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.extrabold}", "fontSize": "48px", "lineHeight": "40px", "letterSpacing": "2px", "textTransform": "uppercase" }, "$type": "typography", "$description": "New Collection, New This week, XIV Collections" },
+    "display-regular":{ "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.regular}", "fontSize": "48px", "lineHeight": "40px", "letterSpacing": "2px", "textTransform": "uppercase" }, "$type": "typography", "$description": "Our Approach to fashion design (centered)" },
+    "page-title":     { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.extrabold}", "fontSize": "32px", "lineHeight": "40px", "letterSpacing": "2px", "textTransform": "uppercase" }, "$type": "typography", "$description": "Checkout" },
+    "section-count":  { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.extrabold}", "fontSize": "20px", "lineHeight": "40px", "letterSpacing": "2px", "textTransform": "uppercase" }, "$type": "typography", "$description": "(50) next to a section title, in accent colour" },
+    "heading":        { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.bold}", "fontSize": "20px", "lineHeight": "normal", "letterSpacing": "1px", "textTransform": "uppercase" }, "$type": "typography", "$description": "Products" },
+    "step-active":    { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.medium}", "fontSize": "16px", "lineHeight": "40px", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography", "$description": "Checkout step: Information" },
+    "step-inactive":  { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.regular}", "fontSize": "16px", "lineHeight": "40px", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography", "$description": "Checkout steps: Shipping, Payment" },
+    "nav-lg":         { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "16px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Header links on Home and Shopping bag" },
+    "nav-md":         { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "13px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Header links on Products and Product detail" },
+    "body-lg":        { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.regular}", "fontSize": "16px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "MEN / WOMEN / KIDS, Summer 2024" },
+    "body-light":     { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.light}", "fontSize": "16px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Approach paragraph" },
+    "filter-title":   { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.bold}", "fontSize": "16px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Filters" },
+    "filter-label":   { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.bold}", "fontSize": "14px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Size, Availability, Category, Colors..." },
+    "filter-option":  { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Availability (450); count uses font weight bold + text.accent" },
+    "product-name":   { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "14px", "lineHeight": "normal", "letterSpacing": "0", "textTransform": "capitalize" }, "$type": "typography" },
+    "product-name-sm":{ "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "13px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Mobile Home" },
+    "product-meta":   { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Product category line (colour: text.secondary)" },
+    "product-meta-sm":{ "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "11px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Mobile Home (colour: text.mobile-caption)" },
+    "price":          { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "14px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography" },
+    "price-lg":       { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "16px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Home collection grid; also TOTAL in Order summary (tracking 1px)" },
+    "text-sm":        { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "1px" }, "$type": "typography", "$description": "Description, order lines, breadcrumb" },
+    "panel-title":    { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "14px", "lineHeight": "normal", "letterSpacing": "1px" }, "$type": "typography", "$description": "YOUR ORDER, ORDER SUMMARY, product title on detail" },
+    "caption":        { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.regular}", "fontSize": "10px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Measurement guide, Calculated at next step (colour: text.tertiary)" },
+    "count-dot":      { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.light}", "fontSize": "10px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "+5, +6 next to colour dots" },
+    "chip":           { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.regular}", "fontSize": "10px", "lineHeight": "normal", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography" },
+    "chip-active":    { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "10px", "lineHeight": "normal", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography" },
+    "size-label":     { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "14px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Size chips in filters; detail-page size chips use 10px" },
+    "form-label":     { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.regular}", "fontSize": "12px", "lineHeight": "40px", "letterSpacing": "0" }, "$type": "typography", "$description": "Text inside inputs" },
+    "field-group":    { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.medium}", "fontSize": "14px", "lineHeight": "40px", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography", "$description": "CONTACT INFO, SHIPPING ADDRESS" },
+    "tab-active":     { "$value": { "fontFamily": "{font.family.headline}", "fontWeight": "{font.weight.medium}", "fontSize": "16px", "lineHeight": "40px", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography", "$description": "(All)" },
+    "tab-inactive":   { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.regular}", "fontSize": "16px", "lineHeight": "40px", "letterSpacing": "0" }, "$type": "typography", "$description": "Men, Women, KID, More" },
+    "link":           { "$value": { "fontFamily": "{font.family.text}", "fontWeight": "{font.weight.regular}", "fontSize": "14px", "lineHeight": "40px", "letterSpacing": "0", "textDecoration": "underline" }, "$type": "typography", "$description": "See More. See All is the same without underline." },
+    "link-sm":        { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "0", "textDecoration": "underline" }, "$type": "typography", "$description": "Change" },
+    "button-sm":      { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "0", "textTransform": "uppercase" }, "$type": "typography", "$description": "ADD, CONTINUE" },
+    "button-md":      { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "14px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Shipping (checkout), Go To Shop (mobile)" },
+    "button-lg":      { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "16px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "Go To Shop (desktop)" },
+    "pill-label":     { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.medium}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Cart" },
+    "legal":          { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.thin}", "fontSize": "11px", "lineHeight": "normal", "letterSpacing": "0" }, "$type": "typography", "$description": "I agree to the Terms and Conditions" },
+    "label-thin":     { "$value": { "fontFamily": "{font.family.deck}", "fontWeight": "{font.weight.thin}", "fontSize": "12px", "lineHeight": "normal", "letterSpacing": "2px" }, "$type": "typography", "$description": "Color / Size labels on detail page" }
+  },
+
+  "space": {
+    "$description": "Named by pixel value. Only distances measured in the file are listed.",
+    "4":  { "$value": "4px",  "$type": "dimension", "$description": "Gap between size chips" },
+    "6":  { "$value": "6px",  "$type": "dimension", "$description": "Gap between half-width inputs" },
+    "8":  { "$value": "8px",  "$type": "dimension" },
+    "12": { "$value": "12px", "$type": "dimension", "$description": "Gap between arrow buttons" },
+    "16": { "$value": "16px", "$type": "dimension" },
+    "18": { "$value": "18px", "$type": "dimension", "$description": "Mobile page margin" },
+    "26": { "$value": "26px", "$type": "dimension", "$description": "Gap between New This week cards" },
+    "32": { "$value": "32px", "$type": "dimension" },
+    "40": { "$value": "40px", "$type": "dimension", "$description": "Sidebar to grid, grid column gap" },
+    "41": { "$value": "41px", "$type": "dimension", "$description": "Gap between 3-up collection cards on Home" },
+    "50": { "$value": "50px", "$type": "dimension", "$description": "Desktop page margin, header top offset" }
+  },
+
+  "size": {
+    "icon-button":      { "desktop": { "$value": "50px", "$type": "dimension" }, "mobile": { "$value": "41px", "$type": "dimension" } },
+    "search-height":    { "desktop": { "$value": "50px", "$type": "dimension" }, "mobile": { "$value": "41px", "$type": "dimension" } },
+    "search-width":     { "desktop": { "$value": "367px", "$type": "dimension" }, "mobile": { "$value": "357px", "$type": "dimension" } },
+    "cart-pill":        { "width": { "$value": "76px", "$type": "dimension" }, "height": { "$value": "50px", "$type": "dimension" } },
+    "button-height":    { "default": { "$value": "40px", "$type": "dimension" }, "lg": { "$value": "44px", "$type": "dimension" } },
+    "input-height":     { "$value": "44px", "$type": "dimension" },
+    "arrow-button":     { "$value": "40px", "$type": "dimension" },
+    "favourite-tile":   { "$value": "34px", "$type": "dimension" },
+    "chip":             { "width": { "$value": "101px", "$type": "dimension" }, "height": { "$value": "24px", "$type": "dimension" } },
+    "size-chip":        { "width": { "$value": "38px", "$type": "dimension" }, "height": { "$value": "39px", "$type": "dimension" }, "detail-width": { "$value": "35.24px", "$type": "dimension" }, "detail-height": { "$value": "36.17px", "$type": "dimension" } },
+    "swatch":           { "detail-width": { "$value": "35.24px", "$type": "dimension" }, "detail-height": { "$value": "36.17px", "$type": "dimension" }, "dot": { "$value": "12px", "$type": "dimension" }, "bag": { "$value": "25px", "$type": "dimension" } },
+    "qty-cell":         { "width": { "$value": "25px", "$type": "dimension" }, "height": { "$value": "23px", "$type": "dimension" } },
+    "checkbox":         { "terms-width": { "$value": "17px", "$type": "dimension" }, "terms-height": { "$value": "18px", "$type": "dimension" } },
+    "thumbnail":        { "width": { "$value": "62px", "$type": "dimension" }, "height": { "$value": "75px", "$type": "dimension" } },
+    "logo":             { "home": { "$value": "50px", "$type": "dimension" }, "default": { "$value": "35px", "$type": "dimension" }, "mobile": { "$value": "29px", "$type": "dimension" } },
+    "to-top":           { "$value": "64px", "$type": "dimension" },
+    "menu-icon":        { "width": { "$value": "26px", "$type": "dimension" }, "height": { "$value": "16px", "$type": "dimension" } },
+    "product-image": {
+      "listing":    { "width": { "$value": "265px", "$type": "dimension" }, "height": { "$value": "314px", "$type": "dimension" } },
+      "new-week":   { "width": { "$value": "304px", "$type": "dimension" }, "height": { "$value": "313px", "$type": "dimension" } },
+      "collection": { "width": { "$value": "366px", "$type": "dimension" }, "height": { "$value": "376px", "$type": "dimension" } },
+      "mobile":     { "width": { "$value": "169px", "$type": "dimension" }, "height": { "$value": "173px", "$type": "dimension" } },
+      "detail-main":{ "width": { "$value": "367px", "$type": "dimension" }, "height": { "$value": "438px", "$type": "dimension" } }
+    },
+    "panel": {
+      "checkout-summary": { "width": { "$value": "406px", "$type": "dimension" }, "height": { "$value": "538px", "$type": "dimension" } },
+      "bag-summary":      { "width": { "$value": "306px", "$type": "dimension" }, "height": { "$value": "347px", "$type": "dimension" } },
+      "detail-info":      { "width": { "$value": "306px", "$type": "dimension" }, "height": { "$value": "498px", "$type": "dimension" } }
+    }
+  },
+
+  "radius": {
+    "none":   { "$value": "0px",    "$type": "dimension", "$description": "Cards, buttons, inputs, chips, swatches, checkboxes" },
+    "xs":     { "$value": "2px",    "$type": "dimension", "$description": "Search field, desktop" },
+    "sm":     { "$value": "4px",    "$type": "dimension", "$description": "Search field, mobile" },
+    "pill":   { "$value": "22px",   "$type": "dimension", "$description": "Cart pill (50px tall, so not fully round)" },
+    "circle": { "$value": "9999px", "$type": "dimension", "$description": "Round icon buttons (exported as SVG in Figma)" }
+  },
+
+  "border": {
+    "width": {
+      "hairline": { "$value": "0.5px", "$type": "dimension", "$description": "Filter chips, colour dots" },
+      "default":  { "$value": "1px",   "$type": "dimension" }
+    }
+  },
+
+  "shadow": {
+    "$description": "No drop shadows or inner shadows exist anywhere in the file.",
+    "none": { "$value": "none", "$type": "shadow" }
+  },
+
+  "opacity": {
+    "inactive-control": { "$value": 0.66, "$type": "number", "$description": "Previous-arrow button" },
+    "inactive-thumb":   { "$value": 0.44, "$type": "number", "$description": "Non-selected gallery thumbnails" },
+    "grain":            { "$value": 0.2,  "$type": "number", "$description": "Grain texture layer" }
+  },
+
+  "effect": {
+    "grain": {
+      "$description": "Full-page noise texture: a PNG layer (Figma asset 'grain Texture') over the white page, opacity 20%, blend mode luminosity. Repeated for every 832px of page height.",
+      "opacity":   { "$value": 0.2, "$type": "number" },
+      "blendMode": { "$value": "luminosity", "$type": "string" }
+    }
+  },
+
+  "layout": {
+    "desktop": {
+      "artboard":    { "$value": "1280px", "$type": "dimension" },
+      "margin":      { "$value": "{space.50}", "$type": "dimension" },
+      "content":     { "$value": "1180px", "$type": "dimension" },
+      "header-top":  { "$value": "50px", "$type": "dimension" },
+      "sidebar":     { "$value": "265px", "$type": "dimension" },
+      "grid-gap":    { "$value": "{space.40}", "$type": "dimension" },
+      "grid-columns":{ "$value": 3, "$type": "number", "$description": "Products listing: 3 x 265px + 2 x 40px = 875px, after the 265px sidebar and 40px gap" }
+    },
+    "mobile": {
+      "artboard":   { "$value": "393px", "$type": "dimension", "$description": "iPhone 14 & 15 Pro" },
+      "margin":     { "$value": "{space.18}", "$type": "dimension" },
+      "content":    { "$value": "357px", "$type": "dimension" },
+      "header-top": { "$value": "27px", "$type": "dimension" },
+      "card-gap":   { "$value": "9px", "$type": "dimension" }
+    }
+  }
+}

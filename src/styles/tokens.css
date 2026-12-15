@@ -1,0 +1,241 @@
+/* ==========================================================================
+   tokens.css
+   Design tokens from Figma file "Cloth Store | Fashion Store | E commerce UI Kit"
+   Source of truth: design-tokens.json. Naming: --{group}-{role}[-{variant}]
+   ========================================================================== */
+
+:root {
+  /* ---------- Color: primitives ---------- */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-neutral-50: #f5f5f5;
+  --color-neutral-100: #d9d9d9;
+  --color-neutral-150: #d7d7d7;
+  --color-neutral-300: #a3a3a3;
+  --color-neutral-400: #8a8a8a;
+  --color-neutral-600: #5e5e5e;
+  --color-neutral-900: #1e1e1e;
+  --color-blue-900: #000e8a;
+  --color-alpha-black-66: rgba(0, 0, 0, 0.66);
+  --color-alpha-black-55: rgba(0, 0, 0, 0.55);
+  --color-alpha-black-44: rgba(0, 0, 0, 0.44);
+  --color-alpha-white-88: rgba(255, 255, 255, 0.88);
+  --color-footer-ghost: #ececec;
+  --color-footer-muted: #dfdfdf;
+
+  /* ---------- Color: semantic ---------- */
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-alpha-black-66);
+  --color-text-tertiary: var(--color-alpha-black-55);
+  --color-text-mobile-caption: var(--color-alpha-black-44);
+  --color-text-muted: var(--color-neutral-600);
+  --color-text-inactive: var(--color-neutral-400);
+  --color-text-inverse: var(--color-white);
+  --color-text-accent: var(--color-blue-900);
+
+  --color-surface-page: var(--color-neutral-50);
+  --color-surface-control: var(--color-neutral-100);
+  --color-surface-inverse: var(--color-black);
+  --color-surface-badge: var(--color-alpha-white-88);
+  --color-surface-footer: var(--color-neutral-50);
+
+  --color-border-default: var(--color-neutral-100);
+  --color-border-media: var(--color-neutral-150);
+  --color-border-control: var(--color-neutral-300);
+  --color-border-strong: var(--color-neutral-400);
+  --color-border-active: var(--color-neutral-600);
+
+  /* ---------- Color: product swatches (content data) ---------- */
+  --color-product-silver: #d9d9d9;
+  --color-product-gray: #a9a9a9;
+  --color-product-ink: #1e1e1e;
+  --color-product-mint: #a6d6ca;
+  --color-product-white: #ffffff;
+  --color-product-periwinkle: #b9c1e8;
+  --color-product-ecru: #ebe7db;
+  --color-product-charcoal: #1d2122;
+  --color-product-sage-ecru: #dbdcce;
+  --color-product-cream: #eae8d9;
+  --color-product-bag-selected: #1b1b1d;
+
+  /* ---------- Font ---------- */
+  --font-family-deck: "Beatrice Deck Trial", sans-serif;
+  --font-family-text: "Beatrice Trial", sans-serif;
+  --font-family-headline: "Beatrice Headline Trial", sans-serif;
+  --font-family-footer: "Inter", sans-serif;
+
+  --font-weight-thin: 100;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* ---------- Space (named by px) ---------- */
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-26: 26px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-41: 41px;
+  --space-50: 50px;
+
+  /* ---------- Size ---------- */
+  --size-icon-button: 50px;
+  --size-icon-button-mobile: 41px;
+  --size-search-height: 50px;
+  --size-search-height-mobile: 41px;
+  --size-search-width: 367px;
+  --size-search-width-mobile: 357px;
+  --size-cart-pill-width: 76px;
+  --size-cart-pill-height: 50px;
+  --size-button-height: 40px;
+  --size-button-height-lg: 44px;
+  --size-input-height: 44px;
+  --size-arrow-button: 40px;
+  --size-favourite-tile: 34px;
+  --size-chip-width: 101px;
+  --size-chip-height: 24px;
+  --size-size-chip-width: 38px;
+  --size-size-chip-height: 39px;
+  --size-size-chip-detail-width: 35.24px;
+  --size-size-chip-detail-height: 36.17px;
+  --size-swatch-detail-width: 35.24px;
+  --size-swatch-detail-height: 36.17px;
+  --size-swatch-dot: 12px;
+  --size-swatch-bag: 25px;
+  --size-qty-cell-width: 25px;
+  --size-qty-cell-height: 23px;
+  --size-checkbox-width: 17px;
+  --size-checkbox-height: 18px;
+  --size-thumbnail-width: 62px;
+  --size-thumbnail-height: 75px;
+  --size-logo-home: 50px;
+  --size-logo: 35px;
+  --size-logo-mobile: 29px;
+  --size-to-top: 64px;
+  --size-menu-icon-width: 26px;
+  --size-menu-icon-height: 16px;
+
+  --size-image-listing-width: 265px;
+  --size-image-listing-height: 314px;
+  --size-image-new-week-width: 304px;
+  --size-image-new-week-height: 313px;
+  --size-image-collection-width: 366px;
+  --size-image-collection-height: 376px;
+  --size-image-mobile-width: 169px;
+  --size-image-mobile-height: 173px;
+  --size-image-detail-main-width: 367px;
+  --size-image-detail-main-height: 438px;
+
+  --size-panel-checkout-width: 406px;
+  --size-panel-bag-width: 306px;
+  --size-panel-detail-width: 306px;
+
+  /* ---------- Radius ---------- */
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-pill: 22px;
+  --radius-circle: 9999px;
+
+  /* ---------- Border ---------- */
+  --border-width-hairline: 0.5px;
+  --border-width-default: 1px;
+
+  /* ---------- Shadow: none exists in the design ---------- */
+  --shadow-none: none;
+
+  /* ---------- Opacity ---------- */
+  --opacity-inactive-control: 0.66;
+  --opacity-inactive-thumb: 0.44;
+  --opacity-grain: 0.28;
+
+  /* ---------- Layout ---------- */
+  --layout-desktop-artboard: 1280px;
+  --layout-desktop-margin: var(--space-50);
+  --layout-desktop-content: 1180px;
+  --layout-desktop-header-top: 50px;
+  --layout-desktop-sidebar: 265px;
+  --layout-desktop-grid-gap: var(--space-40);
+  --layout-mobile-artboard: 393px;
+  --layout-mobile-margin: var(--space-18);
+  --layout-mobile-content: 357px;
+  --layout-mobile-header-top: 27px;
+  --layout-mobile-card-gap: 9px;
+
+  /* White-noise / grain texture (SVG fractalNoise data URI) */
+  --effect-grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   Page surface: off-white + white-noise grain overlay
+   ========================================================================== */
+.surface-page {
+  position: relative;
+  background-color: var(--color-surface-page);
+}
+.surface-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--effect-grain-image);
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  opacity: var(--opacity-grain);
+  mix-blend-mode: multiply;
+}
+.surface-page > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   Typography styles (one class per Figma text style found in the file)
+   ========================================================================== */
+.type-display        { font: var(--font-weight-extrabold) 48px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; }
+.type-display-regular{ font: var(--font-weight-regular) 48px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; }
+.type-page-title     { font: var(--font-weight-extrabold) 32px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; }
+.type-section-count  { font: var(--font-weight-extrabold) 20px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-accent); }
+.type-heading        { font: var(--font-weight-bold) 20px/normal var(--font-family-deck); letter-spacing: 1px; text-transform: uppercase; }
+.type-step-active    { font: var(--font-weight-medium) 16px/40px var(--font-family-text); text-transform: uppercase; }
+.type-step-inactive  { font: var(--font-weight-regular) 16px/40px var(--font-family-text); text-transform: uppercase; color: var(--color-text-inactive); }
+.type-nav-lg         { font: var(--font-weight-medium) 16px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-nav-md         { font: var(--font-weight-medium) 13px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-body-lg        { font: var(--font-weight-regular) 16px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-body-light     { font: var(--font-weight-light) 16px/normal var(--font-family-text); letter-spacing: 2px; }
+.type-filter-title   { font: var(--font-weight-bold) 16px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-filter-label   { font: var(--font-weight-bold) 14px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-filter-option  { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-product-name   { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); text-transform: capitalize; }
+.type-product-name-sm{ font: var(--font-weight-medium) 13px/normal var(--font-family-deck); }
+.type-product-meta   { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); color: var(--color-text-secondary); }
+.type-product-meta-sm{ font: var(--font-weight-medium) 11px/normal var(--font-family-deck); color: var(--color-text-mobile-caption); }
+.type-price          { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); }
+.type-price-lg       { font: var(--font-weight-medium) 16px/normal var(--font-family-deck); }
+.type-text-sm        { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); letter-spacing: 1px; }
+.type-panel-title    { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); letter-spacing: 1px; }
+.type-caption        { font: var(--font-weight-regular) 10px/normal var(--font-family-text); color: var(--color-text-tertiary); }
+.type-count-dot      { font: var(--font-weight-light) 10px/normal var(--font-family-deck); color: var(--color-text-secondary); }
+.type-chip           { font: var(--font-weight-regular) 10px/normal var(--font-family-text); text-transform: uppercase; color: var(--color-text-muted); }
+.type-chip-active    { font: var(--font-weight-medium) 10px/normal var(--font-family-deck); text-transform: uppercase; color: var(--color-text-primary); }
+.type-size-label     { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); }
+.type-form-label     { font: var(--font-weight-regular) 12px/40px var(--font-family-text); color: var(--color-text-muted); }
+.type-field-group    { font: var(--font-weight-medium) 14px/40px var(--font-family-text); text-transform: uppercase; }
+.type-tab-active     { font: var(--font-weight-medium) 16px/40px var(--font-family-headline); text-transform: uppercase; }
+.type-tab-inactive   { font: var(--font-weight-regular) 16px/40px var(--font-family-text); color: var(--color-text-inactive); }
+.type-link           { font: var(--font-weight-regular) 14px/40px var(--font-family-text); color: var(--color-text-muted); text-decoration: underline; }
+.type-link-sm        { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); text-decoration: underline; }
+.type-button-sm      { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); text-transform: uppercase; }
+.type-button-md      { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); }
+.type-button-lg      { font: var(--font-weight-medium) 16px/normal var(--font-family-deck); }
+.type-pill-label     { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); letter-spacing: 2px; color: var(--color-text-inverse); }
+.type-legal          { font: var(--font-weight-thin) 14px/normal var(--font-family-deck); }
+.type-label-thin     { font: var(--font-weight-thin) 12px/normal var(--font-family-deck); letter-spacing: 2px; }
