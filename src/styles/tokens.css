@@ -22,6 +22,7 @@
   --color-alpha-white-88: rgba(255, 255, 255, 0.88);
   --color-footer-ghost: #ececec;
   --color-footer-muted: #dfdfdf;
+  --color-error-300: #ff0000;
 
   /* ---------- Color: semantic ---------- */
   --color-text-primary: var(--color-black);
@@ -180,6 +181,7 @@
   position: relative;
   background-color: var(--color-surface-page);
 }
+
 .surface-page::before {
   content: "";
   position: absolute;
@@ -192,7 +194,8 @@
   opacity: var(--opacity-grain);
   mix-blend-mode: multiply;
 }
-.surface-page > * {
+
+.surface-page>* {
   position: relative;
   z-index: 2;
 }
@@ -200,42 +203,201 @@
 /* ==========================================================================
    Typography styles (one class per Figma text style found in the file)
    ========================================================================== */
-.type-display        { font: var(--font-weight-extrabold) 48px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; }
-.type-display-regular{ font: var(--font-weight-regular) 48px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; }
-.type-page-title     { font: var(--font-weight-extrabold) 32px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; }
-.type-section-count  { font: var(--font-weight-extrabold) 20px/40px var(--font-family-deck); letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-accent); }
-.type-heading        { font: var(--font-weight-bold) 20px/normal var(--font-family-deck); letter-spacing: 1px; text-transform: uppercase; }
-.type-step-active    { font: var(--font-weight-medium) 16px/40px var(--font-family-text); text-transform: uppercase; }
-.type-step-inactive  { font: var(--font-weight-regular) 16px/40px var(--font-family-text); text-transform: uppercase; color: var(--color-text-inactive); }
-.type-nav-lg         { font: var(--font-weight-medium) 16px/normal var(--font-family-deck); letter-spacing: 2px; }
-.type-nav-md         { font: var(--font-weight-medium) 13px/normal var(--font-family-deck); letter-spacing: 2px; }
-.type-body-lg        { font: var(--font-weight-regular) 16px/normal var(--font-family-deck); letter-spacing: 2px; }
-.type-body-light     { font: var(--font-weight-light) 16px/normal var(--font-family-text); letter-spacing: 2px; }
-.type-filter-title   { font: var(--font-weight-bold) 16px/normal var(--font-family-deck); letter-spacing: 2px; }
-.type-filter-label   { font: var(--font-weight-bold) 14px/normal var(--font-family-deck); letter-spacing: 2px; }
-.type-filter-option  { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); letter-spacing: 2px; }
-.type-product-name   { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); text-transform: capitalize; }
-.type-product-name-sm{ font: var(--font-weight-medium) 13px/normal var(--font-family-deck); }
-.type-product-meta   { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); color: var(--color-text-secondary); }
-.type-product-meta-sm{ font: var(--font-weight-medium) 11px/normal var(--font-family-deck); color: var(--color-text-mobile-caption); }
-.type-price          { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); }
-.type-price-lg       { font: var(--font-weight-medium) 16px/normal var(--font-family-deck); }
-.type-text-sm        { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); letter-spacing: 1px; }
-.type-panel-title    { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); letter-spacing: 1px; }
-.type-caption        { font: var(--font-weight-regular) 10px/normal var(--font-family-text); color: var(--color-text-tertiary); }
-.type-count-dot      { font: var(--font-weight-light) 10px/normal var(--font-family-deck); color: var(--color-text-secondary); }
-.type-chip           { font: var(--font-weight-regular) 10px/normal var(--font-family-text); text-transform: uppercase; color: var(--color-text-muted); }
-.type-chip-active    { font: var(--font-weight-medium) 10px/normal var(--font-family-deck); text-transform: uppercase; color: var(--color-text-primary); }
-.type-size-label     { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); }
-.type-form-label     { font: var(--font-weight-regular) 12px/40px var(--font-family-text); color: var(--color-text-muted); }
-.type-field-group    { font: var(--font-weight-medium) 14px/40px var(--font-family-text); text-transform: uppercase; }
-.type-tab-active     { font: var(--font-weight-medium) 16px/40px var(--font-family-headline); text-transform: uppercase; }
-.type-tab-inactive   { font: var(--font-weight-regular) 16px/40px var(--font-family-text); color: var(--color-text-inactive); }
-.type-link           { font: var(--font-weight-regular) 14px/40px var(--font-family-text); color: var(--color-text-muted); text-decoration: underline; }
-.type-link-sm        { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); text-decoration: underline; }
-.type-button-sm      { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); text-transform: uppercase; }
-.type-button-md      { font: var(--font-weight-medium) 14px/normal var(--font-family-deck); }
-.type-button-lg      { font: var(--font-weight-medium) 16px/normal var(--font-family-deck); }
-.type-pill-label     { font: var(--font-weight-medium) 12px/normal var(--font-family-deck); letter-spacing: 2px; color: var(--color-text-inverse); }
-.type-legal          { font: var(--font-weight-thin) 14px/normal var(--font-family-deck); }
-.type-label-thin     { font: var(--font-weight-thin) 12px/normal var(--font-family-deck); letter-spacing: 2px; }
+.type-display {
+  font: var(--font-weight-extrabold) 48px/40px var(--font-family-deck);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.type-display-regular {
+  font: var(--font-weight-regular) 48px/40px var(--font-family-deck);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.type-page-title {
+  font: var(--font-weight-extrabold) 32px/40px var(--font-family-deck);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.type-section-count {
+  font: var(--font-weight-extrabold) 20px/40px var(--font-family-deck);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-accent);
+}
+
+.type-heading {
+  font: var(--font-weight-bold) 20px/normal var(--font-family-deck);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.type-step-active {
+  font: var(--font-weight-medium) 16px/40px var(--font-family-text);
+  text-transform: uppercase;
+}
+
+.type-step-inactive {
+  font: var(--font-weight-regular) 16px/40px var(--font-family-text);
+  text-transform: uppercase;
+  color: var(--color-text-inactive);
+}
+
+.type-nav-lg {
+  font: var(--font-weight-medium) 16px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
+
+.type-nav-md {
+  font: var(--font-weight-medium) 13px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
+
+.type-body-lg {
+  font: var(--font-weight-regular) 16px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
+
+.type-body-light {
+  font: var(--font-weight-light) 16px/normal var(--font-family-text);
+  letter-spacing: 2px;
+}
+
+.type-filter-title {
+  font: var(--font-weight-bold) 16px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
+
+.type-filter-label {
+  font: var(--font-weight-bold) 14px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
+
+.type-filter-option {
+  font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
+
+.type-product-name {
+  font: var(--font-weight-medium) 14px/normal var(--font-family-deck);
+  text-transform: capitalize;
+}
+
+.type-product-name-sm {
+  font: var(--font-weight-medium) 13px/normal var(--font-family-deck);
+}
+
+.type-product-meta {
+  font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
+  color: var(--color-text-secondary);
+}
+
+.type-product-meta-sm {
+  font: var(--font-weight-medium) 11px/normal var(--font-family-deck);
+  color: var(--color-text-mobile-caption);
+}
+
+.type-price {
+  font: var(--font-weight-medium) 14px/normal var(--font-family-deck);
+}
+
+.type-price-lg {
+  font: var(--font-weight-medium) 16px/normal var(--font-family-deck);
+}
+
+.type-text-sm {
+  font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
+  letter-spacing: 1px;
+}
+
+.type-panel-title {
+  font: var(--font-weight-medium) 14px/normal var(--font-family-deck);
+  letter-spacing: 1px;
+}
+
+.type-caption {
+  font: var(--font-weight-regular) 10px/normal var(--font-family-text);
+  color: var(--color-text-tertiary);
+}
+
+.type-count-dot {
+  font: var(--font-weight-light) 10px/normal var(--font-family-deck);
+  color: var(--color-text-secondary);
+}
+
+.type-chip {
+  font: var(--font-weight-regular) 10px/normal var(--font-family-text);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.type-chip-active {
+  font: var(--font-weight-medium) 10px/normal var(--font-family-deck);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.type-size-label {
+  font: var(--font-weight-medium) 14px/normal var(--font-family-deck);
+}
+
+.type-form-label {
+  font: var(--font-weight-regular) 12px/40px var(--font-family-text);
+  color: var(--color-text-muted);
+}
+
+.type-field-group {
+  font: var(--font-weight-medium) 14px/40px var(--font-family-text);
+  text-transform: uppercase;
+}
+
+.type-tab-active {
+  font: var(--font-weight-medium) 16px/40px var(--font-family-headline);
+  text-transform: uppercase;
+}
+
+.type-tab-inactive {
+  font: var(--font-weight-regular) 16px/40px var(--font-family-text);
+  color: var(--color-text-inactive);
+}
+
+.type-link {
+  font: var(--font-weight-regular) 14px/40px var(--font-family-text);
+  color: var(--color-text-muted);
+  text-decoration: underline;
+}
+
+.type-link-sm {
+  font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
+  text-decoration: underline;
+}
+
+.type-button-sm {
+  font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
+  text-transform: uppercase;
+}
+
+.type-button-md {
+  font: var(--font-weight-medium) 14px/normal var(--font-family-deck);
+}
+
+.type-button-lg {
+  font: var(--font-weight-medium) 16px/normal var(--font-family-deck);
+}
+
+.type-pill-label {
+  font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+  color: var(--color-text-inverse);
+}
+
+.type-legal {
+  font: var(--font-weight-thin) 14px/normal var(--font-family-deck);
+}
+
+.type-label-thin {
+  font: var(--font-weight-thin) 12px/normal var(--font-family-deck);
+  letter-spacing: 2px;
+}
