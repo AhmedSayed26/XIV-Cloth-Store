@@ -1,12 +1,9 @@
 import { Link } from 'react-router-dom'
-import { useFavourites } from '../context/FavouritesContext.jsx'
 import { formatPrice, sellingPrice } from '../utils/format.js'
-import { HeartIcon, PlusIcon } from './Icons.jsx'
+import { PlusIcon } from './Icons.jsx'
 import { SwatchDots } from './Swatch.jsx'
 
 export default function ProductCard({ product, variant }) {
-  const { has, toggle } = useFavourites()
-  const fav = has(product.id)
   const price = sellingPrice(product)
   const isNewWeek = variant === 'new-week'
 
@@ -16,24 +13,14 @@ export default function ProductCard({ product, variant }) {
         <Link to={`/products/${product.id}`}>
           <img src={product.mainImageUrl} alt={product.name} loading="lazy" />
         </Link>
-        {isNewWeek ? (
+        {isNewWeek && (
           <Link
             to={`/products/${product.id}`}
-            className="fav-tile product-card__add"
+            className="product-card__add"
             aria-label={`View ${product.name}`}
           >
             <PlusIcon />
           </Link>
-        ) : (
-          <button
-            type="button"
-            className="fav-tile product-card__fav"
-            aria-pressed={fav}
-            aria-label={fav ? 'Remove from favourites' : 'Add to favourites'}
-            onClick={() => toggle(product.id)}
-          >
-            <HeartIcon filled={fav} />
-          </button>
         )}
       </div>
       <div className="product-card__meta">

@@ -11,9 +11,9 @@ export default function Bag() {
     <div className="page bag">
       <h1 className="type-page-title">Shopping bag <span className="count">({count})</span></h1>
       {items.length === 0 ? (
-        <div>
+        <div className="bag__empty">
           <p className="type-body-lg">Your bag is empty.</p>
-          <Link to="/products" className="btn btn--lg btn--text-lg btn--with-arrow" style={{ gap: 40, marginTop: 24 }}>
+          <Link to="/products" className="btn btn--lg btn--text-lg btn--with-arrow bag__empty-cta">
             Go To Shop <ArrowLong />
           </Link>
         </div>

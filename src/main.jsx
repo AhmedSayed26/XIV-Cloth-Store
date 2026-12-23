@@ -3,9 +3,11 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
-import { FavouritesProvider } from "./context/FavouritesContext.jsx";
 import "./styles/tokens.css";
+import "./styles/components.css";
+import "./styles/ui.css";
 import "./styles/app.css";
+import "./styles/auth.css";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { ToastContainer, toast } from "react-toastify";
 
@@ -16,9 +18,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <ToastContainer position="bottom-right" />
       <AuthProvider>
         <CartProvider>
-          <FavouritesProvider>
-            <App />
-          </FavouritesProvider>
+          <App />
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

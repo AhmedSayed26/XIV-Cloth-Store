@@ -5,12 +5,14 @@ export default function ProductDetailSkeleton() {
     <div className="page detail">
       <Skeleton className="skeleton--line" />
       <div className="detail__main">
-        <div className="detail-skeleton__thumbs">
-          <Skeleton className="detail-skeleton__thumb" />
-          <Skeleton className="detail-skeleton__thumb" />
-          <Skeleton className="detail-skeleton__thumb" />
+        <div className="detail__gallery">
+          <div className="thumb-list">
+            <Skeleton className="thumb detail-skeleton__thumb" />
+            <Skeleton className="thumb detail-skeleton__thumb" />
+            <Skeleton className="thumb detail-skeleton__thumb" />
+          </div>
+          <Skeleton className="detail-skeleton__hero" />
         </div>
-        <Skeleton className="detail-skeleton__hero" />
         <div className="detail-skeleton__info">
           <Skeleton className="skeleton--line" />
           <Skeleton className="skeleton--line-sm" />

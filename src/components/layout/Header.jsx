@@ -1,7 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { useCart } from '../../context/CartContext.jsx'
-import { BagIcon, MenuIcon, ShoppingCart } from '../Icons.jsx'
+import { BagIcon, MenuIcon } from '../Icons.jsx'
 import Logout from '../ui/Logout.jsx'
 import CartPill from '../CartPill.jsx'
 
@@ -12,16 +11,28 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const isHome = pathname === '/'
 
+  useEffect(() => {
+    setOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [open])
+
   return (
     <header className="header">
       <div className="header__start">
         <button
           type="button"
-          className="icon-btn"
+          className="icon-btn header__menu-btn"
           aria-label="Menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          style={{ background: "transparent", color: "inherit" }}
         >
           <span className="header__menu">
             <MenuIcon />
@@ -31,11 +42,14 @@ export default function Header() {
           className={`header__nav type-nav-lg${open ? " is-open" : ""}`}
           aria-label="Main"
         >
-          <NavLink to="/" end className="header__link">
+          <NavLink to="/" end className="header__link" onClick={() => setOpen(false)}>
             Home
           </NavLink>
-          <NavLink to="/products" className="header__link">
+          <NavLink to="/products" className="header__link" onClick={() => setOpen(false)}>
             Products
+          </NavLink>
+          <NavLink to="/bag" className="header__link header__link--mobile" onClick={() => setOpen(false)}>
+            Bag
           </NavLink>
         </nav>
       </div>
@@ -43,17 +57,9 @@ export default function Header() {
       <Link
         to="/"
         aria-label="XIV home"
-        className="type-heading"
-        style={{
-          textDecoration: "none",
-          color: "inherit",
-          textAlign: "center",
-        }}
+        className="header__brand type-heading"
       >
-        <span
-          className={`header__logo${isHome ? " header__logo--home" : ""}`}
-          style={{ display: "inline-grid", placeItems: "center" }}
-        >
+        <span className={`header__logo${isHome ? " header__logo--home" : ""}`}>
           XIV
         </span>
       </Link>
@@ -62,15 +68,13 @@ export default function Header() {
         <Link
           to="/bag"
           className="cart-pill"
-          style={{ textDecoration: "none" }}
-          aria-label={`Bag, items`}
+          aria-label="Shopping bag"
         >
           <CartPill />
         </Link>
         <Link to="/bag" className="icon-btn" aria-label="Open bag">
           <BagIcon />
         </Link>
-        {/* logout button */}
         <Logout />
       </div>
     </header>

@@ -26,11 +26,6 @@ export const SearchIcon = ({ size = 16 }) => (
 export const PlusIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" {...base}><path d="M8 3v10M3 8h10" /></svg>
 )
-export const HeartIcon = ({ size = 16, filled = false }) => (
-  <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" {...base} fill={filled ? 'currentColor' : 'none'}>
-    <path d="M8 14S2 10 2 5.8A3.3 3.3 0 0 1 8 4a3.3 3.3 0 0 1 6 1.8C14 10 8 14 8 14z" />
-  </svg>
-)
 export const BagIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 18 18" aria-hidden="true" {...base}><path d="M3 5.5h12l-1 10H4l-1-10zM6 5.5V4a3 3 0 0 1 6 0v1.5" /></svg>
 )

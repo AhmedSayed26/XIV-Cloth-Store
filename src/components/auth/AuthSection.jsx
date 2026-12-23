@@ -5,7 +5,7 @@ export default function AuthSection() {
         <p className="auth-aside__kicker">XIV / The daily edit</p>
         <h2 className="auth-aside__title">A considered wardrobe.</h2>
         <p className="auth-aside__copy">
-          Thoughtfully chosen pieces, easy to return to. Save your favourites
+          Thoughtfully chosen pieces, easy to return to. Browse the collection
           and make each visit feel like yours.
         </p>
       </div>

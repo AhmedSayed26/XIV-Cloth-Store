@@ -11,17 +11,17 @@ export default function BagItem({ line }) {
 
   return (
     <div className="bag-item">
-      <div className="product-card__media" style={{ width: 265, height: 314 }}>
+      <div className="product-card__media bag-item__media">
         <img src={product.mainImageUrl} alt={product.name} />
       </div>
       <div className="bag-item__controls">
         <Qty value={line.qty} onChange={(q) => setQty(line.key, q)} />
         <span className="bag-item__size">{line.size}</span>
         <Swatch color={color} bag />
-        <button type="button" className="link link--underline" style={{ background: 'none', border: 0, padding: 0 }} onClick={() => remove(line.key)}>Remove</button>
+        <button type="button" className="link link--underline bag-item__remove" onClick={() => remove(line.key)}>Remove</button>
       </div>
-      <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'space-between', marginTop: 10 }}>
-        <Link to={`/products/${product.id}`} className="product-card__name" style={{ color: 'inherit', textDecoration: 'none' }}>{product.name}</Link>
+      <div className="bag-item__footer">
+        <Link to={`/products/${product.id}`} className="product-card__name bag-item__name">{product.name}</Link>
         <span className="product-card__price">{formatPrice(sellingPrice(product) * line.qty)}</span>
       </div>
     </div>

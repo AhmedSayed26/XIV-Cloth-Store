@@ -77,22 +77,23 @@ export default function ProductDetail() {
       </nav>
 
       <div className="detail__main">
-        <div className="thumb-list">
-          {gallery.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              className={`thumb${i === img ? ' is-active' : ''}`}
-              style={{ padding: 0, background: 'none' }}
-              aria-label={`Image ${i + 1}`}
-              onClick={() => setImg(i)}
-            >
-              <img src={src} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-            </button>
-          ))}
-        </div>
-        <div className="product-card__media" style={{ width: 367, height: 438 }}>
-          <img src={gallery[img]} alt={product.name} />
+        <div className="detail__gallery">
+          <div className="thumb-list">
+            {gallery.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                className={`thumb${i === img ? ' is-active' : ''}`}
+                aria-label={`Image ${i + 1}`}
+                onClick={() => setImg(i)}
+              >
+                <img src={src} alt="" />
+              </button>
+            ))}
+          </div>
+          <div className="product-card__media detail__media">
+            <img src={gallery[img]} alt={product.name} />
+          </div>
         </div>
 
         <section className="detail-info">

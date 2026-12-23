@@ -39,31 +39,27 @@ export default function App() {
 
   return (
     <div className="app surface-page">
-      <div className="shell">
-        <main className={isAuthPage ? 'main main--auth' : 'main'}>
-          <ScrollToTop />
-          <Routes>
-            {/* Main Application Layout */}
-            <Route element={<MainLayout />}>
-              <Route element={<ProtectedRoute />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/products" element={<Products />} />
-                <Route path="/products/:id" element={<ProductDetail />} />
-                <Route path="/bag" element={<Bag />} />
-                <Route path="/checkout" element={<Checkout />} />
-              </Route>
-            </Route>
+      <ScrollToTop />
+      <Routes>
+        {/* Main Application Layout */}
+        <Route element={<MainLayout />}>
+          <Route element={<ProtectedRoute />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/bag" element={<Bag />} />
+            <Route path="/checkout" element={<Checkout />} />
+          </Route>
+        </Route>
 
-            {/* Authentication Layout */}
-            <Route element={<AuthLayout />}>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-            </Route>
-            
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </main>
-      </div>
+        {/* Authentication Layout */}
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+        </Route>
+        
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }

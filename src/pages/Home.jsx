@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import ProductCard from '../components/ProductCard.jsx'
 import ProductCardSkeleton from '../components/skeleton/ProductCardSkeleton.jsx'
+import Skeleton from '../components/skeleton/Skeleton.jsx'
 import Search from '../components/Search.jsx'
 import { ArrowLeft, ArrowRight, ArrowLong } from '../components/Icons.jsx'
 import { getProducts } from '../services/productService.js'
 
-const PAGE = 4
+const PAGE = 3
 const HERO_VISIBLE = 2
 const CATEGORIES = [
   { label: 'MEN', value: 'Men' },
@@ -100,20 +101,23 @@ export default function Home() {
         <div className="home__hero-gallery" aria-label="Collection preview">
           {loading
             ? Array.from({ length: HERO_VISIBLE }, (_, i) => (
-                <div key={i} className="home__hero-frame home__hero-frame--skeleton" />
-              ))
+              <Skeleton key={i} className="home__hero-frame home__hero-frame--skeleton" />
+            ))
             : heroImages.slice(heroStart, heroStart + HERO_VISIBLE).map((p) => (
-                <Link key={p.id} to={`/products/${p.id}`} className="home__hero-frame">
-                  <img src={p.mainImageUrl} alt={p.name} loading="lazy" />
-                </Link>
-              ))}
+              <Link key={p.id} to={`/products/${p.id}`} className="home__hero-frame">
+                <img src={p.mainImageUrl} alt={p.name} loading="lazy" />
+              </Link>
+            ))}
         </div>
       </section>
 
       <section className="home__section">
         <div className="section-head">
           <h2 className="section-head__title">
-            New this week <span className="type-section-count">({fresh.length || 0})</span>
+            New this week{' '}
+            <span className="type-section-count">
+              ({loading ? <Skeleton className="home-skeleton__count" /> : fresh.length || 0})
+            </span>
           </h2>
           <Link to="/products" className="link link--underline">
             See All
@@ -164,17 +168,20 @@ export default function Home() {
         <div className="home__approach-grid">
           {loading
             ? Array.from({ length: 4 }, (_, i) => (
-                <div key={i} className={`home__approach-frame home__approach-frame--${i + 1} home__approach-frame--skeleton`} />
-              ))
+              <Skeleton
+                key={i}
+                className={`home__approach-frame home__approach-frame--${i + 1} home__approach-frame--skeleton`}
+              />
+            ))
             : approachImages.map((p, i) => (
-                <Link
-                  key={p.id}
-                  to={`/products/${p.id}`}
-                  className={`home__approach-frame home__approach-frame--${i + 1}`}
-                >
-                  <img src={p.mainImageUrl} alt={p.name} loading="lazy" />
-                </Link>
-              ))}
+              <Link
+                key={p.id}
+                to={`/products/${p.id}`}
+                className={`home__approach-frame home__approach-frame--${i + 1}`}
+              >
+                <img src={p.mainImageUrl} alt={p.name} loading="lazy" />
+              </Link>
+            ))}
         </div>
       </section>
     </div>

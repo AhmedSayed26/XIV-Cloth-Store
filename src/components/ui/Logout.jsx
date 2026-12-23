@@ -18,8 +18,8 @@ export default function Logout() {
     }
 
   return (
-    <div onClick={handleLogout} className="icon-btn" aria-label="Logout">
+    <button type="button" onClick={handleLogout} className="icon-btn" aria-label="Logout">
       <LogoutIcon />
-    </div>
+    </button>
   );
 }
