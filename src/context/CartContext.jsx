@@ -1,65 +1,98 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { getProducts } from '../services/productService.js'
+import { useAuth } from './AuthContext.jsx'
+import {
+  addToCart,
+  clearCart,
+  getCart,
+  removeFromCart,
+  updateCartItemQty,
+} from '../services/cartService.js'
 import { sellingPrice } from '../utils/format.js'
 
-const STORAGE_KEY = 'cloth_store.cart'
 const CartContext = createContext(null)
 
-function load() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    return raw ? JSON.parse(raw) : []
-  } catch {
-    return []
-  }
-}
-
-// A cart line is { key, productId, size, color, qty }. Product data is looked up
-// at render time so prices always come from the catalogue.
 export function CartProvider({ children }) {
-  const [lines, setLines] = useState(load)
-  const [products, setProducts] = useState([])
+  const { user } = useAuth()
+  const [items, setItems] = useState([])
+  const [loading, setLoading] = useState(false)
 
-  useEffect(() => {
-    getProducts()
-      .then(setProducts)
-      .catch((error) => console.error('Error fetching products:', error))
-  }, [])
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(lines))
-    } catch {
-      /* storage unavailable: cart still works in memory */
+  const fetchCart = useCallback(async () => {
+    if (!user) {
+      setItems([])
+      return
     }
-  }, [lines])
 
-  const add = useCallback((productId, size, color, qty = 1) => {
-    const key = `${productId}|${size}|${color}`
-    setLines((prev) => {
-      const found = prev.find((l) => l.key === key)
-      if (found) return prev.map((l) => (l.key === key ? { ...l, qty: l.qty + qty } : l))
-      return [...prev, { key, productId, size, color, qty }]
-    })
-  }, [])
+    setLoading(true)
+    try {
+      const cartItems = await getCart(user.uid)
+      setItems(cartItems)
+    } catch (error) {
+      console.error('Error fetching cart:', error)
+    } finally {
+      setLoading(false)
+    }
+  }, [user])
 
-  const setQty = useCallback((key, qty) => {
-    setLines((prev) =>
-      qty <= 0 ? prev.filter((l) => l.key !== key) : prev.map((l) => (l.key === key ? { ...l, qty } : l))
+  useEffect(() => {
+    fetchCart()
+  }, [fetchCart])
+
+  const addItem = useCallback(
+    async (product, size, color, qty = 1) => {
+      if (!user) return
+
+      const savedItem = await addToCart(user.uid, product, size, color, qty)
+      setItems((prevItems) => {
+        const exists = prevItems.some((item) => item.id === savedItem.id)
+        if (exists) {
+          return prevItems.map((item) => (item.id === savedItem.id ? savedItem : item))
+        }
+        return [...prevItems, savedItem]
+      })
+    },
+    [user]
+  )
+
+  const updateItemQty = useCallback(async (cartItemId, qty) => {
+    await updateCartItemQty(cartItemId, qty)
+    setItems((prevItems) =>
+      qty <= 0
+        ? prevItems.filter((item) => item.id !== cartItemId)
+        : prevItems.map((item) => (item.id === cartItemId ? { ...item, qty } : item))
     )
   }, [])
 
-  const remove = useCallback((key) => setLines((prev) => prev.filter((l) => l.key !== key)), [])
-  const clear = useCallback(() => setLines([]), [])
+  const removeItem = useCallback(async (cartItemId) => {
+    await removeFromCart(cartItemId)
+    setItems((prevItems) => prevItems.filter((item) => item.id !== cartItemId))
+  }, [])
+
+  const clearAllItems = useCallback(async () => {
+    if (!user) return
+
+    await clearCart(user.uid)
+    setItems([])
+  }, [user])
 
   const value = useMemo(() => {
-    const items = lines
-      .map((l) => ({ ...l, product: products.find((p) => p.id === l.productId) }))
-      .filter((l) => l.product)
-    const count = items.reduce((n, l) => n + l.qty, 0)
-    const subtotal = items.reduce((n, l) => n + l.qty * sellingPrice(l.product), 0)
-    return { items, count, subtotal, add, setQty, remove, clear }
-  }, [lines, products, add, setQty, remove, clear])
+    const count = items.reduce((total, item) => total + item.qty, 0)
+    const subtotal = items.reduce(
+      (total, item) => total + item.qty * sellingPrice(item.product),
+      0
+    )
+
+    return {
+      items,
+      loading,
+      count,
+      subtotal,
+      fetchCart,
+      addItem,
+      updateItemQty,
+      removeItem,
+      clearAllItems,
+    }
+  }, [items, loading, fetchCart, addItem, updateItemQty, removeItem, clearAllItems])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

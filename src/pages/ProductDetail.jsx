@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import { useCart } from '../context/CartContext.jsx'
 import { formatPrice, sellingPrice } from '../utils/format.js'
 import SizeChip from '../components/SizeChip.jsx'
@@ -10,11 +11,12 @@ import { getProduct, getProducts } from '../services/productService.js'
 
 export default function ProductDetail() {
   const { id } = useParams()
-  const { add } = useCart()
+  const { addItem } = useCart()
   const navigate = useNavigate()
   const [product, setProduct] = useState(null)
   const [related, setRelated] = useState([])
   const [loading, setLoading] = useState(true)
+  const [isAdding, setIsAdding] = useState(false)
   const [img, setImg] = useState(0)
   const [size, setSize] = useState(null)
   const [color, setColor] = useState(null)
@@ -55,8 +57,27 @@ export default function ProductDetail() {
   }
 
   const gallery = product.images ?? [product.mainImageUrl]
-  const chosenColor = color || product.colors[0]?.name
+  const chosenColor = color || product.colors?.[0]?.name || ''
   const price = sellingPrice(product)
+
+  async function handleAddToCart() {
+    if (!size) {
+      setError('Please choose a size.')
+      return
+    }
+
+    setIsAdding(true)
+    try {
+      await addItem(product, size, chosenColor, 1)
+      toast.success('Added to bag')
+      navigate('/bag')
+    } catch (err) {
+      console.error('Error adding to cart:', err)
+      toast.error('Could not add item to bag. Please try again.')
+    } finally {
+      setIsAdding(false)
+    }
+  }
 
   return (
     <div className="page detail">
@@ -143,15 +164,14 @@ export default function ProductDetail() {
             </p>
           )}
 
-          <button type="button" className="btn btn--lg btn--text-sm btn--block" style={{ marginTop: 24 }} onClick={() => {
-            if (!size) {
-              setError('Please choose a size.')
-              return
-            }
-            add(product.id, size, chosenColor, 1)
-            navigate('/bag')
-          }}>
-            ADD
+          <button
+            type="button"
+            className="btn btn--lg btn--text-sm btn--block"
+            style={{ marginTop: 24 }}
+            disabled={isAdding}
+            onClick={handleAddToCart}
+          >
+            {isAdding ? 'ADDING...' : 'ADD'}
           </button>
         </section>
       </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { toast } from 'react-toastify'
 import { useCart } from '../context/CartContext.jsx'
 import { Field, FieldRow } from '../components/Field.jsx'
 import Steps from '../components/Steps.jsx'
@@ -10,7 +11,7 @@ const STEPS = ['Shipping', 'Payment', 'Review']
 const COUNTRIES = ['Egypt', 'United States', 'United Kingdom', 'Germany', 'France']
 
 export default function Checkout() {
-  const { items, clear } = useCart()
+  const { items, clearAllItems } = useCart()
   const [step, setStep] = useState(0)
   const [done, setDone] = useState(false)
 
@@ -35,11 +36,16 @@ export default function Checkout() {
   }
 
   const last = step === STEPS.length - 1
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
     if (last) {
-      clear()
-      setDone(true)
+      try {
+        await clearAllItems()
+        setDone(true)
+      } catch (error) {
+        console.error('Error clearing cart:', error)
+        toast.error('Could not place order. Please try again.')
+      }
     } else {
       setStep(step + 1)
     }

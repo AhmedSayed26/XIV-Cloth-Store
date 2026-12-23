@@ -13,14 +13,14 @@ export default function OrderPanel({ variant, children }) {
       <h2 className="panel__title">{checkout ? 'Your order' : 'Order summary'}</h2>
       {checkout && <span className="badge-count panel__badge">{count}</span>}
       <hr className="panel__rule" />
-      {checkout && items.map((l) => (
-        <div key={l.key} className="order-item" style={{ marginBottom: 16 }}>
-          <div className="order-item__media"><img src={l.product.mainImageUrl} alt={l.product.name} /></div>
+      {checkout && items.map((item) => (
+        <div key={item.id} className="order-item" style={{ marginBottom: 16 }}>
+          <div className="order-item__media"><img src={item.product.mainImageUrl} alt={item.product.name} /></div>
           <div>
-            <div className="product-card__name">{l.product.name}</div>
-            <div className="order-item__variant">{l.color} · {l.size}</div>
-            <div className="order-item__qty">× {l.qty}</div>
-            <div className="product-card__price">{formatPrice(sellingPrice(l.product) * l.qty)}</div>
+            <div className="product-card__name">{item.product.name}</div>
+            <div className="order-item__variant">{item.color} · {item.size}</div>
+            <div className="order-item__qty">× {item.qty}</div>
+            <div className="product-card__price">{formatPrice(sellingPrice(item.product) * item.qty)}</div>
           </div>
         </div>
       ))}
