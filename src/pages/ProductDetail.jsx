@@ -70,7 +70,7 @@ export default function ProductDetail() {
     try {
       await addItem(product, size, chosenColor, 1)
       toast.success('Added to bag')
-      navigate('/bag')
+      // navigate('/bag')
     } catch (err) {
       console.error('Error adding to cart:', err)
       toast.error('Could not add item to bag. Please try again.')

@@ -72,9 +72,9 @@ export default function Header() {
         >
           <CartPill />
         </Link>
-        <Link to="/bag" className="icon-btn" aria-label="Open bag">
+        {/* <Link to="/bag" className="icon-btn" aria-label="Open bag">
           <BagIcon />
-        </Link>
+        </Link> */}
         <Logout />
       </div>
     </header>

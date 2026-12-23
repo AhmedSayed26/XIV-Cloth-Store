@@ -1004,7 +1004,7 @@
 .detail-info__note {
   font: var(--font-weight-medium) 12px/normal var(--font-family-deck);
   letter-spacing: 1px;
-  color: var(--color-text-tertiary);
+  color: var(--color-error-300);
 }
 
 .detail-info__desc {
